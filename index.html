@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیشرو طب کریمان — نوبت‌دهی پزشکی هسته‌ای</title>
+<meta name="description" content="نوبت‌دهی آنلاین مرکز پزشکی هسته‌ای پیشرو طب کریمان، بیمارستان افضلی‌پور کرمان">
+<link rel="stylesheet" href="https://cdn.fontcdn.ir/Font/Persian/Nazanin/Nazanin.css">
+<style>
+:root{
+  --green:#07332b; --green2:#0b4a3c; --turq:#12b5a5; --turq-soft:#d9f4f0;
+  --coral:#ff6b57; --amber:#ffb703; --ink:#10231f; --muted:#5a6f6a;
+  --bg:#f6f8f5; --card:#ffffff; --line:#e2eae6; --radius:20px;
+  --shadow:0 18px 45px rgba(7,51,43,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"B Nazanin","Nazanin",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.9}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(7,51,43,.94);backdrop-filter:blur(8px);color:#fff}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px}
+.brand .mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--turq),var(--green2));display:grid;place-items:center;flex:none}
+.brand small{display:block;font-size:14px;font-weight:400;color:#bfe6df;line-height:1.4}
+.head .call{background:var(--coral);color:#fff;padding:8px 20px;border-radius:999px;font-weight:700;font-size:18px;white-space:nowrap}
+.head .call:hover{background:#f2543f}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#14695a 0%,transparent 60%),radial-gradient(700px 420px at 5% 110%,#0e5a4b 0%,transparent 55%),var(--green);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 0 64px}
+.hero h1{font-size:46px;line-height:1.45;font-weight:800}
+.hero h1 .accent{color:var(--amber)}
+.hero p.lead{color:#cfe9e3;font-size:21px;margin-top:14px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 16px;font-size:17px;color:#e7f5f1;background:rgba(255,255,255,.06)}
+.chip b{color:var(--amber)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:20px;border-radius:999px;padding:12px 34px;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:#f2543f}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{border-color:#fff}
+.status{margin-top:26px;display:flex;align-items:center;gap:10px;color:#cfe9e3;font-size:18px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--turq);flex:none;box-shadow:0 0 0 5px rgba(18,181,165,.22)}
+.dot.closed{background:var(--coral);box-shadow:0 0 0 5px rgba(255,107,87,.22)}
+
+.heart-stage{position:relative;display:grid;place-items:center;min-height:340px}
+.orbit{position:absolute;border:1.5px dashed rgba(18,181,165,.4);border-radius:50%}
+.orbit.o1{width:320px;height:320px}
+.orbit.o2{width:430px;height:430px;border-color:rgba(255,183,3,.25)}
+.heart-rot{will-change:transform;transform-style:preserve-3d}
+.heart-beat{animation:beat 1.9s ease-in-out infinite;transform-origin:center}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.055)}24%{transform:scale(1)}36%{transform:scale(1.04)}52%{transform:scale(1)}}
+.spark{position:absolute;border-radius:50%;background:var(--amber);opacity:.75}
+
+/* ---------- sections ---------- */
+section{padding:64px 0 8px}
+.sec-head{max-width:44em;margin-bottom:30px}
+.sec-head .kicker{color:var(--turq);font-weight:700;font-size:17px;letter-spacing:.02em}
+.sec-head h2{font-size:34px;line-height:1.5;font-weight:800;color:var(--green)}
+.sec-head p{color:var(--muted);margin-top:6px}
+
+/* scan tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tab{font-family:inherit;font-size:19px;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 24px;transition:all .15s ease}
+.tab:hover{border-color:var(--turq)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.scan-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+.scan-art{border-radius:16px;min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden}
+.scan-panel h3{font-size:28px;color:var(--green);line-height:1.5}
+.scan-panel .slot{display:inline-block;background:var(--turq-soft);color:var(--green2);font-weight:700;border-radius:999px;padding:2px 16px;margin:10px 0 14px;font-size:17px}
+.scan-panel ul{list-style:none}
+.scan-panel li{padding-right:28px;position:relative;margin-bottom:8px;color:#2c423c}
+.scan-panel li::before{content:"";position:absolute;right:2px;top:13px;width:12px;height:12px;border-radius:4px;background:var(--amber)}
+.scan-panel li.warn::before{background:var(--coral)}
+.scan-panel .book-this{margin-top:20px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.step .num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;background:var(--turq);margin-bottom:12px}
+.step:nth-child(2) .num{background:var(--coral)}
+.step:nth-child(3) .num{background:var(--amber);color:var(--green)}
+.step h3{font-size:22px;color:var(--green)}
+.step p{color:var(--muted);font-size:18px}
+
+/* ---------- booking ---------- */
+.booking{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:38px;margin-bottom:70px}
+.field{margin-bottom:26px}
+.field>label,.field>span.lbl{display:block;font-weight:700;font-size:20px;color:var(--green);margin-bottom:10px}
+.field .req{color:var(--coral)}
+input[type=text],input[type=tel],select,textarea{width:100%;font-family:inherit;font-size:19px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:#fbfcfb;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--turq);outline:none}
+input.invalid{border-color:var(--coral)}
+.err{display:none;color:#c93a28;font-size:17px;margin-top:6px}
+.err.show{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-height:340px;overflow-y:auto;padding:4px}
+.day{font-family:inherit;cursor:pointer;border:2px solid var(--line);background:#fbfcfb;border-radius:16px;padding:10px 6px;text-align:center;line-height:1.55;transition:all .13s ease}
+.day .wd{font-size:16px;color:var(--muted);display:block}
+.day .dm{font-size:21px;font-weight:800;color:var(--green);display:block}
+.day .mo{font-size:15px;color:var(--muted);display:block}
+.day:hover:not(:disabled){border-color:var(--turq)}
+.day[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.day[aria-pressed="true"] .wd,.day[aria-pressed="true"] .mo{color:#bfe6df}
+.day[aria-pressed="true"] .dm{color:#fff}
+.day:disabled{cursor:not-allowed;opacity:.45;background:#f0f2f0}
+.day .off{font-size:14px;color:var(--coral);font-weight:700;display:block}
+
+.slots{display:flex;flex-wrap:wrap;gap:10px}
+.slot-btn{font-family:inherit;font-size:20px;font-weight:700;cursor:pointer;border:2px solid var(--line);background:#fbfcfb;border-radius:999px;padding:8px 30px}
+.slot-btn:hover{border-color:var(--turq)}
+.slot-btn[aria-pressed="true"]{background:var(--turq);border-color:var(--turq);color:#fff}
+
+.summary{background:var(--turq-soft);border-radius:16px;padding:18px 22px;margin-bottom:26px;color:var(--green2);font-size:19px}
+.summary b{color:var(--green)}
+.submit-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.submit-row .hint{color:var(--muted);font-size:17px}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+.result{display:none;border-radius:18px;padding:26px 28px;margin-top:28px}
+.result.show{display:block}
+.result.ok{background:#e7f7ef;border:2px solid var(--turq)}
+.result.bad{background:#fdeeea;border:2px solid var(--coral)}
+.result h3{font-size:25px;color:var(--green);margin-bottom:8px}
+.result ul{list-style:none;margin:10px 0}
+.result li{padding-right:26px;position:relative}
+.result li::before{content:"";position:absolute;right:2px;top:13px;width:11px;height:11px;border-radius:4px;background:var(--turq)}
+.result.bad li::before{background:var(--coral)}
+.result .care{margin-top:12px;background:rgba(255,183,3,.16);border-radius:12px;padding:12px 18px}
+
+/* ---------- footer ---------- */
+footer{background:var(--green);color:#d7ece7;margin-top:20px}
+.foot{padding:48px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px}
+footer h3{color:#fff;font-size:24px;margin-bottom:10px}
+footer .phone{font-size:28px;font-weight:800;color:var(--amber);direction:ltr;display:inline-block}
+.foot-note{border-top:1px solid rgba(255,255,255,.16);padding:20px 0 90px;font-size:17px;color:#a9c9c1}
+
+.sticky-book{display:none}
+@media (max-width:860px){
+  body{font-size:18px}
+  .hero-grid{grid-template-columns:1fr;padding:40px 0 48px}
+  .hero h1{font-size:34px}
+  .heart-stage{min-height:270px;order:-1}
+  .orbit.o1{width:240px;height:240px}.orbit.o2{width:320px;height:320px}
+  .scan-panel{grid-template-columns:1fr;padding:24px}
+  .steps{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .booking{padding:24px 18px}
+  .foot{grid-template-columns:1fr}
+  .brand small{display:none}
+  .sticky-book{display:block;position:fixed;bottom:14px;right:14px;left:14px;z-index:60;text-align:center;background:var(--coral);color:#fff;font-weight:800;font-size:21px;border-radius:999px;padding:14px;box-shadow:0 14px 34px rgba(201,58,40,.4)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .heart-beat{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-9.8-9.2C.6 8.4 2.6 4.5 6.2 4.5c2.2 0 3.9 1.2 5.8 3.4 1.9-2.2 3.6-3.4 5.8-3.4 3.6 0 5.6 3.9 4 7.3C19.5 16.4 12 21 12 21Z" fill="#ffb703"/></svg>
+      </span>
+      <span>پیشرو طب کریمان<small>مرکز پزشکی هسته‌ای — بیمارستان افضلی‌پور کرمان</small></span>
+    </a>
+    <a class="call" href="tel:+983433257237">تماس با مرکز</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>نوبت اسکن پزشکی هسته‌ای<br>در <span class="accent">پیشرو طب کریمان</span></h1>
+        <p class="lead">اسکن قلب، استخوان، تیروئید، پاراتیروئید، کلیه (DMSA و DTPA) و ریه (پرفیوژن) در بیمارستان افضلی‌پور کرمان. اسکن موردنظرتان را انتخاب کنید، روز و ساعت را مشخص کنید و نوبت بگیرید.</p>
+        <div class="chips">
+          <span class="chip">روزهای کاری: <b>یکشنبه تا چهارشنبه</b></span>
+          <span class="chip">اسکن استخوان: <b>۱۰:۰۰ و ۱۱:۰۰</b></span>
+          <span class="chip">سایر اسکن‌ها: <b>۷:۰۰ صبح</b></span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-coral" href="#booking">گرفتن نوبت</a>
+          <a class="btn btn-ghost" href="#scans">مشاهده اسکن‌ها و آمادگی</a>
+        </div>
+        <p class="status"><span class="dot" id="statusDot"></span><span id="statusText">در حال بررسی وضعیت امروز مرکز…</span></p>
+      </div>
+      <div class="heart-stage" aria-hidden="true">
+        <span class="orbit o2"></span><span class="orbit o1"></span>
+        <span class="spark" style="width:9px;height:9px;top:12%;right:18%"></span>
+        <span class="spark" style="width:6px;height:6px;bottom:16%;right:10%;background:#12b5a5"></span>
+        <span class="spark" style="width:7px;height:7px;top:22%;left:12%;background:#ff6b57"></span>
+        <span class="spark" style="width:5px;height:5px;bottom:10%;left:22%"></span>
+        <div class="heart-rot" id="heartRot">
+          <svg class="heart-beat" width="250" height="250" viewBox="0 0 200 200" role="img" aria-label="قلب">
+            <defs>
+              <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff8a75"/><stop offset=".55" stop-color="#f2543f"/><stop offset="1" stop-color="#c93a28"/>
+              </linearGradient>
+              <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ffb703"/>
+              </linearGradient>
+            </defs>
+            <!-- aorta arch -->
+            <path d="M96 62 C92 34 112 20 128 26 C146 32 148 52 140 66 L126 60 C132 50 130 40 120 38 C110 36 104 46 106 62 Z" fill="url(#ag)"/>
+            <path d="M112 30 L108 14 M126 28 L126 12 M139 36 L146 22" stroke="#ffb703" stroke-width="7" stroke-linecap="round"/>
+            <!-- pulmonary trunk -->
+            <path d="M70 74 C58 58 62 40 78 34 L88 52 C78 56 76 64 82 72 Z" fill="#12b5a5"/>
+            <!-- vena cava -->
+            <path d="M58 44 h13 v34 h-13 Z" fill="#0e8f83"/>
+            <!-- heart body -->
+            <path d="M100 182 C60 150 38 124 38 94 C38 68 56 52 78 52 C90 52 97 58 100 66 C103 58 110 52 122 52 C144 52 162 68 162 94 C162 124 140 150 100 182 Z" fill="url(#hg)"/>
+            <!-- coronary vessels -->
+            <path d="M100 70 C96 96 96 124 100 156 M98 100 C84 92 70 92 58 100 M99 122 C112 112 128 110 142 118" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+            <ellipse cx="72" cy="86" rx="16" ry="24" fill="#ffffff" opacity=".16" transform="rotate(-18 72 86)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- scans -->
+  <section id="scans">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">خدمات مرکز</p>
+        <h2>اسکن‌ها و آمادگی قبل از آن‌ها</h2>
+        <p>روی هر اسکن بزنید تا ساعت نوبت و نکات آمادگی آن را ببینید.</p>
+      </div>
+      <div class="tabs" role="tablist" id="scanTabs"></div>
+      <div class="scan-panel" id="scanPanel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- steps -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">روند نوبت‌گیری</p>
+        <h2>در سه قدم نوبت بگیرید</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">۱</div><h3>انتخاب اسکن و روز</h3><p>نوع اسکن و یکی از روزهای کاری مرکز (یکشنبه تا چهارشنبه) را انتخاب کنید.</p></div>
+        <div class="step"><div class="num">۲</div><h3>ثبت مشخصات</h3><p>نام خانوادگی، موبایل، کد ملی و کد رهگیری را وارد و فرم را ارسال کنید.</p></div>
+        <div class="step"><div class="num">۳</div><h3>حضور در مرکز</h3><p>در روز نوبت، سر ساعت مقرر با مدارک و دستور پزشک در مرکز حاضر شوید.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- booking -->
+  <section id="booking">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">فرم نوبت‌دهی</p>
+        <h2>ثبت نوبت</h2>
+        <p>مرکز یکشنبه تا چهارشنبه باز است؛ پنجشنبه، جمعه و شنبه و تعطیلات نوروزی (۱ تا ۱۴ فروردین) تعطیل است.</p>
+      </div>
+
+      <form class="booking" id="bookForm" novalidate>
+        <div class="field">
+          <label for="scanSelect">نوع اسکن <span class="req">*</span></label>
+          <select id="scanSelect" required></select>
+        </div>
+
+        <div class="field">
+          <span class="lbl">روز نوبت <span class="req">*</span></span>
+          <div class="days" id="days" role="group" aria-label="انتخاب روز نوبت"></div>
+          <p class="err" id="errDay">لطفاً یک روز کاری را انتخاب کنید.</p>
+        </div>
+
+        <div class="field">
+          <span class="lbl">ساعت نوبت <span class="req">*</span></span>
+          <div class="slots" id="slots" role="group" aria-label="انتخاب ساعت نوبت"></div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="familyName">نام خانوادگی <span class="req">*</span></label>
+            <input type="text" id="familyName" autocomplete="family-name" placeholder="مثلاً محمدی">
+            <p class="err" id="errName">نام خانوادگی را وارد کنید.</p>
+          </div>
+          <div class="field">
+            <label for="mobile">شماره موبایل <span class="req">*</span></label>
+            <input type="tel" id="mobile" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxxx" dir="ltr" style="text-align:left">
+            <p class="err" id="errMobile">شماره موبایل معتبر (۱۱ رقم با 09) وارد کنید.</p>
+          </div>
+          <div class="field">
+            <label for="nationalCode">کد ملی <span class="req">*</span></label>
+            <input type="text" id="nationalCode" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم" dir="ltr" style="text-align:left">
+            <p class="err" id="errNational">کد ملی واردشده معتبر نیست.</p>
+          </div>
+          <div class="field">
+            <label for="trackingCode">کد رهگیری <span class="req">*</span></label>
+            <input type="text" id="trackingCode" inputmode="numeric" placeholder="کد رهگیری نسخه">
+            <p class="err" id="errTracking">کد رهگیری را وارد کنید.</p>
+          </div>
+          <div class="field">
+            <label for="insurance">نوع بیمه</label>
+            <select id="insurance">
+              <option>تأمین اجتماعی</option>
+              <option>بیمه سلامت</option>
+              <option>نیروهای مسلح</option>
+              <option>کمیته امداد</option>
+              <option>سایر بیمه‌ها</option>
+              <option>آزاد</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="address">آدرس (اختیاری)</label>
+            <input type="text" id="address" autocomplete="street-address" placeholder="شهر و نشانی محل سکونت">
+          </div>
+        </div>
+
+        <div class="summary" id="summary">اسکن، روز و ساعت را انتخاب کنید تا خلاصه نوبت اینجا نمایش داده شود.</div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-coral" id="submitBtn">ثبت نوبت</button>
+          <span class="hint">پس از ثبت، مشخصات نوبت برای مرکز ارسال می‌شود.</span>
+        </div>
+
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3>پیشرو طب کریمان</h3>
+        <p>مرکز پزشکی هسته‌ای — بیمارستان افضلی‌پور کرمان<br>روزهای کاری: یکشنبه تا چهارشنبه</p>
+      </div>
+      <div>
+        <h3>تماس با مرکز</h3>
+        <a class="phone" href="tel:+983433257237">034-33257237</a>
+        <p>اگر اسکن شما در موارد بالا نبود، در ساعات اداری برای دریافت نوبت با مرکز تماس حاصل فرمایید.</p>
+      </div>
+    </div>
+    <p class="foot-note">نوبت‌دهی آنلاین مرکز پزشکی هسته‌ای پیشرو طب کریمان — بیمارستان افضلی‌پور کرمان</p>
+  </div>
+</footer>
+
+<a class="sticky-book" href="#booking">گرفتن نوبت</a>
+
+<script>
+"use strict";
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const toFa = s => String(s).replace(/[0-9]/g, d => FA_DIGITS[d]);
+const toEn = s => String(s).replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- scan data ---------------- */
+const SCANS = [
+  { id:"heart", name:"اسکن قلب", slots:["07:00"], color:"#f2543f", bg:"linear-gradient(150deg,#ffe3dc,#ffd0c4)",
+    art:'<svg width="150" height="150" viewBox="0 0 200 200"><path d="M100 182 C60 150 38 124 38 94 C38 68 56 52 78 52 C90 52 97 58 100 66 C103 58 110 52 122 52 C144 52 162 68 162 94 C162 124 140 150 100 182Z" fill="#f2543f"/><path d="M96 62 C92 34 112 20 128 26 C146 32 148 52 140 66 L126 60 C132 50 130 40 120 38 C110 36 104 46 106 62Z" fill="#ffb703"/><path d="M100 70 C96 96 96 124 100 156 M98 100 C84 92 70 92 58 100" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+    care:[
+      {t:"قرص‌های معده پنتوپرازول و امپرازول را حداقل چهار روز قبل از اسکن قطع کنید.", warn:true},
+      {t:"دستور پزشک و مدارک پزشکی قبلی (نوار قلب، اکو و آزمایش‌ها) را همراه داشته باشید."},
+      {t:"سر ساعت مقرر در مرکز حاضر شوید؛ انجام اسکن ممکن است چند ساعت طول بکشد."}
+    ]},
+  { id:"bone", name:"اسکن استخوان", slots:["10:00","11:00"], color:"#0b4a3c", bg:"linear-gradient(150deg,#d9f4f0,#bfe9e2)",
+    art:'<svg width="150" height="150" viewBox="0 0 200 200"><g fill="#0b4a3c"><circle cx="100" cy="34" r="20"/><rect x="90" y="56" width="20" height="52" rx="9"/><rect x="52" y="62" width="16" height="58" rx="8" transform="rotate(18 60 62)"/><rect x="132" y="62" width="16" height="58" rx="8" transform="rotate(-18 140 62)"/><rect x="76" y="110" width="17" height="62" rx="8"/><rect x="107" y="110" width="17" height="62" rx="8"/></g><circle cx="100" cy="82" r="7" fill="#ffb703"/><circle cx="84" cy="140" r="6" fill="#ff6b57"/></svg>',
+    care:[
+      {t:"در فاصله تزریق تا تصویربرداری، طبق راهنمایی مرکز آب کافی بنوشید و مثانه را تخلیه کنید."},
+      {t:"اشیای فلزی و زیورآلات را قبل از تصویربرداری درآورید."},
+      {t:"دستور پزشک و تصاویر و گزارش‌های قبلی را همراه داشته باشید."}
+    ]},
+  { id:"thyroid", name:"اسکن تیروئید", slots:["07:00"], color:"#12b5a5", bg:"linear-gradient(150deg,#e2f6f3,#c8efe9)",
+    art:'<svg width="150" height="150" viewBox="0 0 200 200"><path d="M100 30 v70" stroke="#ffb703" stroke-width="14" stroke-linecap="round"/><path d="M92 62 C64 66 50 92 56 120 C61 144 80 156 94 148 C100 144 100 128 98 108 C96 88 96 70 92 62Z" fill="#12b5a5"/><path d="M108 62 C136 66 150 92 144 120 C139 144 120 156 106 148 C100 144 100 128 102 108 C104 88 104 70 108 62Z" fill="#0e8f83"/></svg>',
+    care:[
+      {t:"داروهای تیروئید و مکمل‌های حاوی ید را فقط طبق نظر پزشک معالج قطع یا ادامه دهید و نام آن‌ها را به مرکز اطلاع دهید.", warn:true},
+      {t:"آزمایش‌های تیروئید و سونوگرافی قبلی را همراه داشته باشید."},
+      {t:"گردنبند و اشیای فلزی ناحیه گردن را قبل از اسکن درآورید."}
+    ]},
+  { id:"parathyroid", name:"اسکن پاراتیروئید", slots:["07:00"], color:"#ffb703", bg:"linear-gradient(150deg,#fff3d6,#ffe7ae)",
+    art:'<svg width="150" height="150" viewBox="0 0 200 200"><path d="M100 30 v70" stroke="#0b4a3c" stroke-width="14" stroke-linecap="round"/><path d="M92 62 C64 66 50 92 56 120 C61 144 80 156 94 148 C100 144 100 128 98 108 C96 88 96 70 92 62Z" fill="#12b5a5" opacity=".55"/><path d="M108 62 C136 66 150 92 144 120 C139 144 120 156 106 148 C100 144 100 128 102 108 C104 88 104 70 108 62Z" fill="#12b5a5" opacity=".55"/><circle cx="66" cy="86" r="11" fill="#ffb703"/><circle cx="134" cy="86" r="11" fill="#ffb703"/><circle cx="70" cy="134" r="11" fill="#ff6b57"/><circle cx="130" cy="134" r="11" fill="#ffb703"/></svg>',
+    care:[
+      {t:"آزمایش کلسیم و هورمون پاراتیروئید و سونوگرافی گردن را همراه داشته باشید."},
+      {t:"نام داروهای مصرفی خود را به مرکز اطلاع دهید."},
+      {t:"گردنبند و اشیای فلزی ناحیه گردن را قبل از اسکن درآورید."}
+    ]},
+  { id:"dmsa", name:"اسکن کلیه DMSA", slots:["07:00"], color:"#0e8f83", bg:"linear-gradient(150deg,#dcf2ee,#c2e8e0)",
+    art:'<svg width="150" height="150" viewBox="0 0 200 200"><path d="M78 34 C48 34 32 62 32 100 C32 138 48 166 78 166 C96 166 102 148 100 128 C98 112 88 104 88 100 C88 96 98 88 100 72 C102 52 96 34 78 34Z" fill="#0e8f83"/><path d="M122 34 C152 34 168 62 168 100 C168 138 152 166 122 166 C104 166 98 148 100 128 C102 112 112 104 112 100 C112 96 102 88 100 72 C98 52 104 34 122 34Z" fill="#12b5a5"/></svg>',
+    care:[
+      {t:"قبل از اسکن آب کافی بنوشید و مثانه را تخلیه کنید."},
+      {t:"آزمایش‌ها و سونوگرافی کلیه قبلی را همراه داشته باشید."},
+      {t:"برای کودکان، خوراکی و وسیله سرگرمی همراه داشته باشید تا هنگام تصویربرداری آرام بمانند."}
+    ]},
+  { id:"dtpa", name:"اسکن کلیه DTPA", slots:["07:00"], color:"#14695a", bg:"linear-gradient(150deg,#e6f4ef,#cdeae2)",
+    art:'<svg width="150" height="150" viewBox="0 0 200 200"><path d="M78 34 C48 34 32 62 32 100 C32 138 48 166 78 166 C96 166 102 148 100 128 C98 112 88 104 88 100 C88 96 98 88 100 72 C102 52 96 34 78 34Z" fill="#14695a"/><path d="M122 34 C152 34 168 62 168 100 C168 138 152 166 122 166 C104 166 98 148 100 128 C102 112 112 104 112 100 C112 96 102 88 100 72 C98 52 104 34 122 34Z" fill="#12b5a5"/><path d="M100 108 v44 M100 152 c0 14 -12 16 -12 28" stroke="#ffb703" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',
+    care:[
+      {t:"پوشک به همراه داشته باشید.", warn:true},
+      {t:"قبل از اسکن آب کافی بنوشید؛ مثانه پر نباشد و پیش از تصویربرداری آن را تخلیه کنید."},
+      {t:"آزمایش‌ها و سونوگرافی کلیه قبلی را همراه داشته باشید."}
+    ]},
+  { id:"lung", name:"اسکن ریه (پرفیوژن)", slots:["07:00"], color:"#ff6b57", bg:"linear-gradient(150deg,#ffe9e4,#ffd9d1)",
+    art:'<svg width="150" height="150" viewBox="0 0 200 200"><path d="M100 26 v44" stroke="#0b4a3c" stroke-width="13" stroke-linecap="round"/><path d="M94 66 C70 74 44 96 38 132 C34 158 48 172 70 170 C88 168 94 152 95 124 C96 100 96 80 94 66Z" fill="#ff6b57"/><path d="M106 66 C130 74 156 96 162 132 C166 158 152 172 130 170 C112 168 106 152 105 124 C104 100 104 80 106 66Z" fill="#f2543f"/><path d="M66 104 C76 112 84 124 88 138 M134 104 C124 112 116 124 112 138" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+    care:[
+      {t:"این اسکن به‌صورت پرفیوژن انجام می‌شود."},
+      {t:"عکس قفسه سینه و مدارک پزشکی قبلی را همراه داشته باشید."},
+      {t:"اشیای فلزی ناحیه قفسه سینه را قبل از تصویربرداری درآورید."}
+    ]}
+];
+const scanById = id => SCANS.find(s => s.id === id);
+
+/* ---------------- tabs ---------------- */
+const tabsEl = document.getElementById("scanTabs");
+const panelEl = document.getElementById("scanPanel");
+const scanSelect = document.getElementById("scanSelect");
+let activeScan = SCANS[0].id;
+
+SCANS.forEach(s => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tab"; b.role = "tab"; b.textContent = s.name.replace(" (پرفیوژن)","");
+  b.setAttribute("aria-selected", s.id === activeScan ? "true" : "false");
+  b.addEventListener("click", () => selectScan(s.id, false));
+  tabsEl.appendChild(b);
+  const o = document.createElement("option");
+  o.value = s.id; o.textContent = s.name;
+  scanSelect.appendChild(o);
+});
+
+function renderPanel(s){
+  panelEl.innerHTML =
+    '<div class="scan-art" style="background:' + s.bg + '">' + s.art + '</div>' +
+    '<div><h3>' + s.name + '</h3>' +
+    '<span class="slot">ساعت نوبت: ' + s.slots.map(t => toFa(t)).join(" و ") + '</span>' +
+    '<ul>' + s.care.map(c => '<li' + (c.warn ? ' class="warn"' : '') + '>' + c.t + '</li>').join("") + '</ul>' +
+    '<button type="button" class="btn btn-coral book-this" id="bookThis">نوبت ' + s.name + '</button></div>';
+  document.getElementById("bookThis").addEventListener("click", () => {
+    selectScan(s.id, true);
+    document.getElementById("booking").scrollIntoView({behavior: reducedMotion ? "auto" : "smooth"});
+  });
+}
+function selectScan(id, fromPanel){
+  activeScan = id;
+  [...tabsEl.children].forEach((b,i) => b.setAttribute("aria-selected", SCANS[i].id === id ? "true" : "false"));
+  scanSelect.value = id;
+  renderPanel(scanById(id));
+  renderSlots();
+  updateSummary();
+}
+scanSelect.addEventListener("change", () => selectScan(scanSelect.value, false));
+
+/* ---------------- Jalali days (next 60) ---------------- */
+const faDayFmt   = new Intl.DateTimeFormat("fa-IR", {weekday:"long"});
+const faDateFmt  = new Intl.DateTimeFormat("fa-IR", {day:"numeric", month:"long", year:"numeric"});
+const faPartsFmt = new Intl.DateTimeFormat("fa-IR-u-nu-latn", {day:"numeric", month:"numeric", year:"numeric"});
+function jalaliParts(date){
+  const p = {};
+  faPartsFmt.formatToParts(date).forEach(x => { if (x.type !== "literal") p[x.type] = parseInt(x.value, 10); });
+  return p; // {day, month, year} in Jalali
+}
+function isWorkDay(date){
+  const wd = date.getDay(); // 0=Sun .. 3=Wed
+  if (wd > 3) return false;
+  const j = jalaliParts(date);
+  if (j.month === 1 && j.day >= 1 && j.day <= 14) return false; // Farvardin 1-14
+  return true;
+}
+let selectedDate = null;
+const daysEl = document.getElementById("days");
+(function buildDays(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 0; i < 60; i++){
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    const j = jalaliParts(d);
+    const monthName = new Intl.DateTimeFormat("fa-IR",{month:"long"}).format(d);
+    const open = isWorkDay(d);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "day";
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = '<span class="wd">' + faDayFmt.format(d) + (i===0 ? " (امروز)" : "") + '</span>' +
+                  '<span class="dm">' + toFa(j.day) + '</span>' +
+                  '<span class="mo">' + monthName + " " + toFa(j.year) + '</span>' +
+                  (open ? "" : '<span class="off">تعطیل</span>');
+    if (!open) b.disabled = true;
+    b.addEventListener("click", () => {
+      selectedDate = d;
+      [...daysEl.children].forEach(x => x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      document.getElementById("errDay").classList.remove("show");
+      updateSummary();
+    });
+    daysEl.appendChild(b);
+  }
+})();
+
+/* today status */
+(function status(){
+  const now = new Date();
+  const dot = document.getElementById("statusDot"), txt = document.getElementById("statusText");
+  if (isWorkDay(now)){
+    txt.textContent = "امروز (" + faDayFmt.format(now) + " " + faDateFmt.format(now) + ") مرکز باز است.";
+  } else {
+    dot.classList.add("closed");
+    let next = new Date(now);
+    do { next.setDate(next.getDate() + 1); } while (!isWorkDay(next));
+    txt.textContent = "امروز مرکز تعطیل است؛ اولین روز کاری: " + faDayFmt.format(next) + " " + faDateFmt.format(next) + ".";
+  }
+})();
+
+/* ---------------- slots ---------------- */
+let selectedSlot = null;
+const slotsEl = document.getElementById("slots");
+function renderSlots(){
+  const s = scanById(activeScan);
+  if (!s.slots.includes(selectedSlot)) selectedSlot = s.slots[0];
+  slotsEl.innerHTML = "";
+  s.slots.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "slot-btn"; b.textContent = "ساعت " + toFa(t);
+    b.setAttribute("aria-pressed", t === selectedSlot ? "true" : "false");
+    b.addEventListener("click", () => { selectedSlot = t; renderSlots(); updateSummary(); });
+    slotsEl.appendChild(b);
+  });
+}
+
+/* ---------------- summary ---------------- */
+const summaryEl = document.getElementById("summary");
+function updateSummary(){
+  const s = scanById(activeScan);
+  if (!selectedDate){
+    summaryEl.innerHTML = "اسکن انتخابی: <b>" + s.name + "</b> — روز نوبت را انتخاب کنید.";
+    return;
+  }
+  summaryEl.innerHTML = "نوبت شما: <b>" + s.name + "</b> در روز <b>" +
+    faDayFmt.format(selectedDate) + " " + faDateFmt.format(selectedDate) +
+    "</b> ساعت <b>" + toFa(selectedSlot) + "</b> در پیشرو طب کریمان، بیمارستان افضلی‌پور کرمان.";
+}
+
+/* ---------------- validation ---------------- */
+function validNationalCode(code){
+  code = toEn(code).replace(/\D/g,"");
+  if (!/^\d{10}$/.test(code)) return false;
+  if (/^(\d)\1{9}$/.test(code)) return false;
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += parseInt(code[i],10) * (10 - i);
+  const r = sum % 11, check = parseInt(code[9],10);
+  return r < 2 ? check === r : check === 11 - r;
+}
+function setErr(inputId, errId, bad){
+  document.getElementById(errId).classList.toggle("show", bad);
+  if (inputId) document.getElementById(inputId).classList.toggle("invalid", bad);
+  return !bad;
+}
+
+/* ---------------- submit ---------------- */
+const form = document.getElementById("bookForm");
+const resultEl = document.getElementById("result");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const s = scanById(activeScan);
+  const familyName = document.getElementById("familyName").value.trim();
+  const mobile = toEn(document.getElementById("mobile").value).replace(/[\s-]/g,"");
+  const national = toEn(document.getElementById("nationalCode").value).replace(/\D/g,"");
+  const tracking = toEn(document.getElementById("trackingCode").value).trim();
+  const insurance = document.getElementById("insurance").value;
+  const address = document.getElementById("address").value.trim();
+
+  let ok = true;
+  ok = setErr("familyName","errName", familyName.length < 2) && ok;
+  ok = setErr("mobile","errMobile", !/^09\d{9}$/.test(mobile)) && ok;
+  ok = setErr("nationalCode","errNational", !validNationalCode(national)) && ok;
+  ok = setErr("trackingCode","errTracking", tracking.length < 1) && ok;
+  document.getElementById("errDay").classList.toggle("show", !selectedDate);
+  if (!selectedDate) ok = false;
+  if (!ok){
+    resultEl.className = "result bad show";
+    resultEl.innerHTML = "<h3>فرم کامل نیست</h3><p>لطفاً موارد مشخص‌شده را اصلاح کنید و دوباره ارسال کنید.</p>";
+    resultEl.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"center"});
+    return;
+  }
+
+  const dateFa = faDayFmt.format(selectedDate) + " " + faDateFmt.format(selectedDate);
+  const payload = {
+    _subject: "نوبت جدید — " + s.name + " — " + familyName,
+    "نوع اسکن": s.name,
+    "روز نوبت": dateFa,
+    "ساعت نوبت": selectedSlot,
+    "نام خانوادگی": familyName,
+    "موبایل": mobile,
+    "کد ملی": national,
+    "کد رهگیری": tracking,
+    "نوع بیمه": insurance,
+    "آدرس": address || "—",
+    "مرکز": "پیشرو طب کریمان — بیمارستان افضلی‌پور کرمان"
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "در حال ثبت…";
+  resultEl.className = "result";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/amooamiraitech@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json().catch(() => ({}));
+    if (data.success === "false" || data.success === false) throw new Error(data.message || "send failed");
+
+    resultEl.className = "result ok show";
+    resultEl.innerHTML =
+      "<h3>نوبت شما ثبت شد</h3>" +
+      "<p>مشخصات نوبت برای مرکز ارسال شد. خلاصه نوبت:</p><ul>" +
+      "<li>اسکن: <b>" + s.name + "</b></li>" +
+      "<li>روز و ساعت: <b>" + dateFa + " — ساعت " + toFa(selectedSlot) + "</b></li>" +
+      "<li>نام خانوادگی: <b>" + familyName + "</b></li>" +
+      "<li>موبایل: <b>" + toFa(mobile) + "</b></li>" +
+      "<li>کد ملی: <b>" + toFa(national) + "</b> — کد رهگیری: <b>" + toFa(tracking) + "</b></li>" +
+      "<li>بیمه: <b>" + insurance + "</b></li>" +
+      (address ? "<li>آدرس: <b>" + address + "</b></li>" : "") +
+      "</ul>" +
+      '<div class="care"><b>یادآوری آمادگی ' + s.name + ':</b><ul>' +
+      s.care.map(c => "<li>" + c.t + "</li>").join("") + "</ul></div>" +
+      '<p style="margin-top:14px">در روز نوبت سر ساعت مقرر در مرکز حاضر شوید. برای تغییر یا لغو نوبت با مرکز تماس بگیرید: <a href="tel:+983433257237" dir="ltr"><b>034-33257237</b></a></p>';
+    form.reset();
+    scanSelect.value = activeScan;
+    selectedDate = null;
+    [...daysEl.children].forEach(x => x.setAttribute("aria-pressed","false"));
+    updateSummary();
+  } catch (err) {
+    resultEl.className = "result bad show";
+    resultEl.innerHTML =
+      "<h3>ثبت نوبت انجام نشد</h3>" +
+      "<p>ارسال فرم با خطا مواجه شد. لطفاً دوباره تلاش کنید یا در ساعات اداری برای دریافت نوبت با مرکز تماس حاصل فرمایید:</p>" +
+      '<p style="margin-top:10px"><a href="tel:+983433257237" dir="ltr" style="font-size:26px;font-weight:800;color:var(--green)">034-33257237</a></p>';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "ثبت نوبت";
+    resultEl.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"center"});
+  }
+});
+
+/* ---------------- heart scroll rotation ---------------- */
+if (!reducedMotion){
+  const heart = document.getElementById("heartRot");
+  let angle = 0, target = 0;
+  window.addEventListener("wheel", e => { target += e.deltaY * 0.35; }, {passive:true});
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    target += (y - lastY) * 0.45;
+    lastY = y;
+  }, {passive:true});
+  (function loop(){
+    angle += (target - angle) * 0.08;
+    heart.style.transform = "perspective(700px) rotateY(" + angle + "deg)";
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* init */
+renderPanel(SCANS[0]);
+renderSlots();
+updateSummary();
+</script>
+</body>
+</html>
