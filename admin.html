@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پذیرش — پیشرو طب کریمان</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#063f3a;color:#fff;margin:0;padding:20px}
+h1{font-size:22px}input,button{font-family:inherit;font-size:16px;padding:10px;border-radius:10px;border:0}
+button{background:#12b5a5;color:#fff;cursor:pointer}.cancel{background:#f2543f;padding:6px 12px}
+table{width:100%;border-collapse:collapse;background:#fff;color:#123;margin-top:16px;border-radius:12px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid #dde;text-align:right;font-size:14px}
+@media(max-width:700px){th:nth-child(6),td:nth-child(6),th:nth-child(8),td:nth-child(8){display:none}}
+</style></head><body>
+<h1>لیست نوبت‌ها — پیشرو طب کریمان</h1>
+<input id="key" type="password" placeholder="کلید پذیرش">
+<button onclick="load()">نمایش نوبت‌ها</button>
+<p id="msg"></p>
+<table><thead><tr><th>روز</th><th>ساعت</th><th>اسکن</th><th>نام خانوادگی</th><th>موبایل</th><th>کد ملی</th><th>کد رهگیری</th><th>بیمه</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function load(){
+  const key=document.getElementById("key").value;
+  const r=await fetch("/.netlify/functions/list",{headers:{"x-admin-key":key}});
+  const d=await r.json().catch(()=>({}));
+  if(!d.ok){document.getElementById("msg").textContent=d.error||"خطا";return;}
+  document.getElementById("msg").textContent=d.bookings.length+" نوبت";
+  document.getElementById("rows").innerHTML=d.bookings.map(b=>`<tr>
+    <td>${esc(b.dateFa)}</td><td dir="ltr">${esc(b.time)}</td><td>${esc(b.scanName)}</td>
+    <td>${esc(b.familyName)}</td><td dir="ltr">${esc(b.mobile)}</td><td dir="ltr">${esc(b.nationalCode)}</td>
+    <td>${esc(b.trackingCode)}</td><td>${esc(b.insurance)}</td>
+    <td><button class="cancel" onclick="cancelBooking('${esc(b.key)}')">لغو</button></td></tr>`).join("");
+}
+async function cancelBooking(key){
+  if(!confirm("این نوبت لغو شود؟"))return;
+  const k=document.getElementById("key").value;
+  await fetch("/.netlify/functions/list",{method:"DELETE",headers:{"x-admin-key":k,"Content-Type":"application/json"},body:JSON.stringify({key})});
+  load();
+}
+</script></body></html>
