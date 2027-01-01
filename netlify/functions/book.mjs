@@ -63,6 +63,27 @@ export default async (req) => {
   if (existing) return json(409, { ok: false, error: "این نوبت قبلاً رزرو شده است. روز دیگری را انتخاب کنید." });
   await store.setJSON(key, booking);
 
+  // Email every booking to the center mailbox in a fixed format;
+  // Muse watches that inbox and forwards each one to Telegram.
+  const emailText = [
+    "BOOKING-HASTEIKARIMAN",
+    `scan: ${booking.scanName}`,
+    `date: ${booking.dateFa}`,
+    `time: ${booking.time}`,
+    `familyName: ${familyName}`,
+    `mobile: ${mobile}`,
+    `nationalCode: ${nationalCode}`,
+    `trackingCode: ${trackingCode}`,
+    `insurance: ${insurance}`,
+    `address: ${address || "-"}`,
+  ].join("\n");
+  try {
+    await fetch("https://formsubmit.co/ajax/amooamiraitech@gmail.com", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: `BOOKING-HASTEIKARIMAN ${booking.scanName} ${booking.dateFa} ${booking.time}`, message: emailText }),
+    });
+  } catch { /* booking already stored */ }
+
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (token && chatId) {
