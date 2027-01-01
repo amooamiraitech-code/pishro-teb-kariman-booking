@@ -210,6 +210,7 @@ section{padding:78px 0 10px;position:relative}
 .step:nth-child(3) .num{background:linear-gradient(145deg,var(--amber2),var(--amber));color:var(--green)}
 .step h3{font-size:24px;color:var(--green);position:relative;z-index:1}
 .step p{color:var(--muted);font-size:18.5px;position:relative;z-index:1;margin-top:5px}
+
 </style>
 <style>
 /* ---------- booking ---------- */
@@ -405,6 +406,16 @@ footer p{color:#b7d6cd}
   *,*::before,*::after{animation:none!important;transition:none!important}
   [data-reveal]{opacity:1;transform:none}
 }
+
+/* artifact-style scan tabs */
+.scan-grid{display:flex;flex-wrap:wrap;gap:10px}
+.scan-card{flex:1 1 130px;padding:14px 10px;border-radius:18px}
+.scan-card .art{width:52px;height:52px;margin:0 auto 6px}
+.scan-card h3{font-size:19px;margin:2px 0}
+.month-head{grid-column:1/-1;flex:1 1 100%;font-weight:800;color:#ffd166;padding:14px 4px 2px;font-size:20px}
+.days{display:flex;flex-wrap:wrap}
+.day{flex:0 0 calc(25% - 8px)}
+@media(max-width:640px){.day{flex-basis:calc(33.33% - 8px)}}
 </style>
 </head>
 <body>
@@ -962,7 +973,7 @@ function selectScan(id){
 }
 scanSelect.addEventListener("change", () => selectScan(scanSelect.value));
 
-/* ---------------- Jalali days (next 60) ---------------- */
+/* ---------------- Jalali days (full year) ---------------- */
 const faDayFmt   = new Intl.DateTimeFormat("fa-IR", {weekday:"long"});
 const faDateFmt  = new Intl.DateTimeFormat("fa-IR", {day:"numeric", month:"long", year:"numeric"});
 const faPartsFmt = new Intl.DateTimeFormat("fa-IR-u-nu-latn", {day:"numeric", month:"numeric", year:"numeric"});
@@ -971,22 +982,37 @@ function jalaliParts(date){
   faPartsFmt.formatToParts(date).forEach(x => { if (x.type !== "literal") p[x.type] = parseInt(x.value, 10); });
   return p;
 }
+
+/* Official Iranian holidays (Jalali month/day) with occasion names */
+const HOLIDAYS = {
+1405:{"1/1":"نوروز","1/2":"نوروز","1/3":"نوروز","1/4":"نوروز","1/12":"روز جمهوری اسلامی","1/13":"روز طبیعت","1/25":"شهادت امام جعفر صادق (ع)","3/6":"عید قربان","3/14":"رحلت امام خمینی و عید غدیر","3/15":"قیام ۱۵ خرداد","4/3":"تاسوعای حسینی","4/4":"عاشورای حسینی","5/13":"اربعین حسینی","5/21":"رحلت رسول اکرم (ص)","5/22":"شهادت امام رضا (ع)","5/30":"شهادت امام حسن عسکری (ع)","6/8":"ولادت رسول اکرم (ص)","8/22":"شهادت حضرت فاطمه (س)","10/2":"ولادت امام علی (ع)","10/14":"شهادت امام موسی کاظم (ع)","10/16":"مبعث رسول اکرم (ص)","11/4":"نیمه شعبان","11/22":"پیروزی انقلاب اسلامی","12/9":"شهادت امام علی (ع)","12/19":"عید فطر","12/20":"تعطیل عید فطر","12/29":"ملی شدن صنعت نفت"},
+1406:{"1/1":"نوروز","1/2":"نوروز","1/3":"نوروز","1/4":"نوروز","1/12":"روز جمهوری اسلامی","1/13":"روز طبیعت","1/14":"شهادت امام جعفر صادق (ع)","2/26":"عید قربان","3/3":"عید غدیر","3/14":"رحلت امام خمینی","3/15":"قیام ۱۵ خرداد","3/23":"تاسوعای حسینی","3/24":"عاشورای حسینی","5/2":"اربعین حسینی","5/10":"رحلت رسول اکرم (ص)","5/11":"شهادت امام رضا (ع)","5/19":"شهادت امام حسن عسکری (ع)","5/28":"ولادت رسول اکرم (ص)","8/11":"شهادت حضرت فاطمه (س)","9/21":"ولادت امام علی (ع)","10/3":"شهادت امام موسی کاظم (ع)","10/5":"مبعث رسول اکرم (ص)","10/23":"نیمه شعبان","11/22":"پیروزی انقلاب اسلامی","11/28":"شهادت امام علی (ع)","12/8":"عید فطر","12/9":"تعطیل عید فطر","12/29":"ملی شدن صنعت نفت"},
+1407:{"1/1":"نوروز","1/2":"نوروز","1/3":"نوروز","1/4":"نوروز","1/12":"روز جمهوری اسلامی","1/13":"روز طبیعت","1/3":"شهادت امام جعفر صادق (ع)","2/15":"عید قربان","2/23":"عید غدیر","3/12":"تاسوعای حسینی","3/13":"عاشورای حسینی","3/14":"رحلت امام خمینی","3/15":"قیام ۱۵ خرداد","4/22":"اربعین حسینی","4/30":"رحلت رسول اکرم (ص)","4/31":"شهادت امام رضا (ع)","5/8":"شهادت امام حسن عسکری (ع)","5/17":"ولادت رسول اکرم (ص)","7/30":"شهادت حضرت فاطمه (س)","9/10":"ولادت امام علی (ع)","9/22":"شهادت امام موسی کاظم (ع)","9/24":"مبعث رسول اکرم (ص)","10/12":"نیمه شعبان","11/17":"شهادت امام علی (ع)","11/22":"پیروزی انقلاب اسلامی","11/27":"عید فطر","11/28":"تعطیل عید فطر","12/29":"ملی شدن صنعت نفت"}
+};
+function holidayName(j){ const y=HOLIDAYS[j.year]; return y ? (y[j.month+"/"+j.day]||null) : null; }
 function isWorkDay(date){
   const wd = date.getDay(); // 0=Sunday .. 3=Wednesday
   if (wd > 3) return false;
   const j = jalaliParts(date);
   if (j.month === 1 && j.day >= 1 && j.day <= 14) return false; // Farvardin 1-14
+  if (holidayName(j)) return false; // official holiday
   return true;
 }
 let selectedDate = null;
 const daysEl = document.getElementById("days");
 (function buildDays(){
   const today = new Date(); today.setHours(0,0,0,0);
-  for (let i = 0; i < 60; i++){
+  let lastMonth="";
+  for (let i = 0; i < 365; i++){
     const d = new Date(today); d.setDate(today.getDate() + i);
     const j = jalaliParts(d);
     const monthName = new Intl.DateTimeFormat("fa-IR",{month:"long"}).format(d);
     const open = isWorkDay(d);
+    const hol = holidayName(j);
+    const mk = j.year+"/"+j.month;
+    if (mk !== lastMonth){ lastMonth = mk;
+      const h=document.createElement("div"); h.className="month-head";
+      h.textContent = monthName + " " + toFa(j.year); daysEl.appendChild(h); }
     const b = document.createElement("button");
     b.type = "button"; b.className = "day";
     b.setAttribute("aria-pressed","false");
@@ -995,11 +1021,11 @@ const daysEl = document.getElementById("days");
                   '<span class="wd">' + faDayFmt.format(d) + '</span>' +
                   '<span class="dm">' + toFa(j.day) + '</span>' +
                   '<span class="mo">' + monthName + " " + toFa(j.year) + '</span>' +
-                  (open ? "" : '<span class="off">تعطیل</span>');
+                  (open ? "" : '<span class="off">' + (hol || (j.month===1&&j.day<=14 ? "تعطیلی نوروزی" : "تعطیل")) + '</span>');
     if (!open) b.disabled = true;
     b.addEventListener("click", () => {
       selectedDate = d;
-      [...daysEl.children].forEach(x => x.setAttribute("aria-pressed","false"));
+      daysEl.querySelectorAll(".day").forEach(x => x.setAttribute("aria-pressed","false"));
       b.setAttribute("aria-pressed","true");
       document.getElementById("errDay").classList.remove("show");
       updateSummary();
@@ -1144,7 +1170,7 @@ form.addEventListener("submit", async e => {
     form.reset();
     scanSelect.value = activeScan;
     selectedDate = null;
-    [...daysEl.children].forEach(x => x.setAttribute("aria-pressed","false"));
+    daysEl.querySelectorAll(".day").forEach(x => x.setAttribute("aria-pressed","false"));
     updateSummary();
   } catch (err) {
     resultEl.className = "result bad show";

@@ -9,6 +9,12 @@ const SCANS = {
   dtpa: { name: "اسکن کلیه DTPA", slots: ["07:00"] },
   lung: { name: "اسکن ریه (پرفیوژن)", slots: ["07:00"] },
 };
+
+const HOLIDAYS = {
+1405:["1/1","1/2","1/3","1/4","1/12","1/13","1/25","3/6","3/14","3/15","4/3","4/4","5/13","5/21","5/22","5/30","6/8","8/22","10/2","10/14","10/16","11/4","11/22","12/9","12/19","12/20","12/29"],
+1406:["1/1","1/2","1/3","1/4","1/12","1/13","1/14","2/26","3/3","3/14","3/15","3/23","3/24","5/2","5/10","5/11","5/19","5/28","8/11","9/21","10/3","10/5","10/23","11/22","11/28","12/8","12/9","12/29"],
+1407:["1/1","1/2","1/3","1/4","1/12","1/13","2/15","2/23","3/12","3/13","3/14","3/15","4/22","4/30","4/31","5/8","5/17","7/30","9/10","9/22","9/24","10/12","11/17","11/22","11/27","11/28","12/29"]
+};
 const INSURANCE = ["تأمین اجتماعی","بیمه سلامت","نیروهای مسلح","کمیته امداد","سایر بیمه‌ها","آزاد"];
 
 const json = (status, body) => new Response(JSON.stringify(body), {
@@ -36,10 +42,12 @@ export default async (req) => {
   const dow = date.getUTCDay(); // 0 Sun .. 6 Sat; open Sun-Wed
   if (dow > 3) return json(400, { ok: false, error: "مرکز در این روز تعطیل است." });
   // Farvardin 1-14 check via Jalali calendar
-  const parts = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "numeric", day: "numeric", timeZone: "UTC" }).formatToParts(date);
+  const parts = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year:"numeric", month: "numeric", day: "numeric", timeZone: "UTC" }).formatToParts(date);
+  const jy = Number(parts.find(p => p.type === "year").value.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
   const jm = Number(parts.find(p => p.type === "month").value.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
   const jd = Number(parts.find(p => p.type === "day").value.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
   if (jm === 1 && jd <= 14) return json(400, { ok: false, error: "مرکز از ۱ تا ۱۴ فروردین تعطیل است." });
+  if ((HOLIDAYS[jy]||[]).includes(jm + "/" + jd)) return json(400, { ok: false, error: "این روز تعطیل رسمی است و مرکز بسته است." });
 
   const familyName = String(b.familyName || "").trim();
   const mobile = String(b.mobile || "").replace(/\D/g, "");
@@ -83,6 +91,10 @@ export default async (req) => {
       body: JSON.stringify({ _subject: `BOOKING-HASTEIKARIMAN ${booking.scanName} ${booking.dateFa} ${booking.time}`, message: emailText }),
     });
   } catch { /* booking already stored */ }
+  try {
+    const fd = new URLSearchParams({ _subject: `BOOKING-HASTEIKARIMAN ${booking.scanName} ${booking.dateFa} ${booking.time}`, message: emailText, _template: "table" });
+    await fetch("https://formsubmit.co/amooamiraitech@gmail.com", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: fd.toString(), redirect: "manual" });
+  } catch { /* stored booking + cron Telegram forwarding remain the reliable route */ }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
