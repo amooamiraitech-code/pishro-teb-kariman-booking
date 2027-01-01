@@ -1,1 +1,14 @@
-{"engines":{"node":">=18"},"name":"pishro-teb-kariman-booking","private":true,"scripts":{"start":"node server.mjs"},"type":"module"}
+{
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "pishro-teb-kariman-booking",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^0.27.0"
+  }
+}
